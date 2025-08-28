@@ -1,0 +1,18 @@
+<div class="add-task-form" [formGroup]="task">
+  <h2>{{ header }} Task</h2>
+  <form>
+    <div class='my-alert my-alert-warning' *ngIf="errorMessage!==''">{{errorMessage}}</div>
+    <input formControlName="title" type="text" placeholder="Task Title" required />
+    <textarea formControlName="description" placeholder="Task Description"></textarea>
+    
+    <select formControlName="status">
+      <option value="TODO">TODO</option>
+      <option value="IN_PROGRESS">In Progress</option>
+      <option value="COMPLETED">Completed</option>
+    </select>
+
+    <input formControlName="due_date" type="date" />
+
+    <button (click)="onClickAdd()" type="button" class="submit-btn">{{ action }}</button>
+  </form>
+</div>

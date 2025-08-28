@@ -1,0 +1,27 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">Task Dashboard</h1>
+    <button (click)=onClickAddTask() class="add-task-btn">+ Add Task</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="left">
+      <input type="text" [(ngModel)]="titleSearch" placeholder="Search..." />
+      <button (click)="onFilterTasks()">Search</button>
+    </div>
+    <div class="right">
+      <select [(ngModel)]="filterValue" (ngModelChange)="onFilterTasks()">
+        <option value="">Filter</option>
+        <option value="TODO">TODO</option>
+        <option value="IN_PROGRESS">In Progress</option>
+        <option value="COMPLETED">Done</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tasks-grid">
+    @for(task of tasks; track task.id){
+    <app-task-card [task]="task" (taskDeleted)="onTaskDeleted($event)"></app-task-card>
+    }
+  </div>
+</div>
